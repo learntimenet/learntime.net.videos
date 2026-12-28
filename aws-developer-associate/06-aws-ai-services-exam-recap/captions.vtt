@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:07.410
+This is a recap of the AI services, new in this version of the Developer Associate exam.
+
+2
+00:00:07.860 --> 00:00:11.560
+You do not train models, and you are not asked to write clever prompts.
+
+3
+00:00:12.010 --> 00:00:15.290
+You must know which service to use, and how to use it safely.
+
+4
+00:00:16.800 --> 00:00:21.310
+Add AI to your application, through an API? That is Amazon Bedrock.
+
+5
+00:00:21.760 --> 00:00:25.950
+Run an agent in production, with separate sessions? That is AgentCore.
+
+6
+00:00:26.400 --> 00:00:29.120
+Help the developer to write code? That is Kiro.
+
+7
+00:00:29.570 --> 00:00:33.660
+Help employees, with dashboards and questions? That is Amazon Quick.
+
+8
+00:00:34.110 --> 00:00:39.930
+And for one simple task, like reading a scanned form, a ready service such as Textract is enough.
+
+9
+00:00:41.430 --> 00:00:44.910
+Change models with little code? Use the Converse API.
+
+10
+00:00:45.360 --> 00:00:48.090
+The first words come too late? Stream the answer.
+
+11
+00:00:48.540 --> 00:00:51.930
+Answer from the company's documents? Use a knowledge base.
+
+12
+00:00:52.380 --> 00:00:54.790
+New documents are ignored? Start a sync.
+
+13
+00:00:55.240 --> 00:00:59.240
+Thousands of prompts for tomorrow, at a low price? Use batch inference.
+
+14
+00:01:00.770 --> 00:01:04.250
+If you are throttled, wait longer after each try, with jitter.
+
+15
+00:01:04.700 --> 00:01:08.680
+If it goes on, use an inference profile, or ask for a higher quota.
+
+16
+00:01:09.130 --> 00:01:12.390
+If streaming is denied, the role needs its own permission.
+
+17
+00:01:12.840 --> 00:01:16.140
+A model can ask for a tool, like, find order 42.
+
+18
+00:01:16.590 --> 00:01:19.700
+But your code runs it, after checking the user's rights.
+
+19
+00:01:21.200 --> 00:01:25.000
+Security of AI services is a whole task of the exam.
+
+20
+00:01:25.450 --> 00:01:30.650
+Personal data in the answers? Use a sensitive information filter, in Guardrails.
+
+21
+00:01:31.100 --> 00:01:33.810
+Subjects to avoid? Use denied topics.
+
+22
+00:01:34.260 --> 00:01:37.910
+Prompts must not cross the internet? Use a VPC endpoint.
+
+23
+00:01:38.360 --> 00:01:43.810
+A user tricks the bot to see another order? Check the rights in your code, never in the prompt.
+
+24
+00:01:44.260 --> 00:01:48.510
+And an agent that can delete or pay needs small rights, and a human approval.
+
+25
+00:01:50.030 --> 00:01:54.000
+In AgentCore, the Runtime gives each session its own small machine.
+
+26
+00:01:54.450 --> 00:01:57.030
+The Gateway turns Lambda functions into tools.
+
+27
+00:01:57.480 --> 00:01:59.820
+And Memory remembers the user next week.
+
+28
+00:02:00.270 --> 00:02:05.080
+In Kiro, a spec gives you requirements and a design to review, before the code.
+
+29
+00:02:05.530 --> 00:02:07.860
+Steering files hold the rules of the team.
+
+30
+00:02:08.310 --> 00:02:11.640
+A hook starts an action, for example when a file is saved.
+
+31
+00:02:12.090 --> 00:02:15.380
+And generated code always needs a review and tests.
+
+32
+00:02:16.900 --> 00:02:22.300
+So, to recap: Bedrock is for the app, AgentCore for agents, Kiro for the developer.
+
+33
+00:02:22.750 --> 00:02:27.130
+Converse works with many models, and a knowledge base reads your documents.
+
+34
+00:02:27.580 --> 00:02:29.120
+Throttled? Backoff first.
+
+35
+00:02:29.570 --> 00:02:32.180
+Guardrails filter personal data and topics.
+
+36
+00:02:32.630 --> 00:02:35.210
+Check the rights in your code, never in the prompt.
+
+37
+00:02:35.660 --> 00:02:39.040
+And in Kiro, remember specs, steering files, and hooks.
+
+38
+00:02:39.490 --> 00:02:44.020
+Now test yourself with the ten questions of the quiz, on learntime.net.

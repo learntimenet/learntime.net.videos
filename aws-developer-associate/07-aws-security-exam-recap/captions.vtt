@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:06.210
+This is a recap of security, a quarter of the Developer Associate exam.
+
+2
+00:00:06.660 --> 00:00:11.730
+Three subjects bring most of the points: signing users in, encryption, and secrets.
+
+3
+00:00:12.180 --> 00:00:13.490
+Here is what to remember.
+
+4
+00:00:15.000 --> 00:00:18.530
+Cognito has two parts, and the exam loves to mix them up.
+
+5
+00:00:18.980 --> 00:00:22.100
+A user pool signs people in, and gives you tokens.
+
+6
+00:00:22.550 --> 00:00:25.290
+You use these tokens to protect your own API.
+
+7
+00:00:25.740 --> 00:00:29.050
+An identity pool gives temporary AWS keys.
+
+8
+00:00:29.500 --> 00:00:33.800
+So the app can call S3 directly, even for guests with no account.
+
+9
+00:00:35.330 --> 00:00:42.160
+A mobile app signs users in, and uploads to S3? Use both: user pool first, then identity pool.
+
+10
+00:00:42.610 --> 00:00:46.830
+Add your own claim to the token? Use the pre token generation trigger.
+
+11
+00:00:47.280 --> 00:00:52.970
+Each user sees only their own files? Use a policy variable, with the identity ID.
+
+12
+00:00:53.420 --> 00:00:59.120
+Which token goes to the API, to check scopes? The access token, not the ID token.
+
+13
+00:01:00.630 --> 00:01:05.240
+KMS encrypts four kilobytes at most, so how do you encrypt a big file?
+
+14
+00:01:05.690 --> 00:01:08.250
+Ask for a data key, with GenerateDataKey.
+
+15
+00:01:08.700 --> 00:01:12.190
+Encrypt the file with the plain data key, then forget that key.
+
+16
+00:01:12.640 --> 00:01:15.350
+And store the encrypted data key next to the file.
+
+17
+00:01:15.800 --> 00:01:19.000
+For S3, the default encryption needs nothing from you.
+
+18
+00:01:19.450 --> 00:01:23.600
+To control the key, and see who used it, choose SSE KMS.
+
+19
+00:01:24.050 --> 00:01:27.990
+If AWS must never see the plain data, encrypt it in your app.
+
+20
+00:01:29.500 --> 00:01:36.220
+S3 is allowed, but reading an encrypted object is denied? You also need the right to decrypt with the key.
+
+21
+00:01:36.670 --> 00:01:41.710
+KMS is throttled, with a very busy bucket? Turn on S3 Bucket Keys.
+
+22
+00:01:42.160 --> 00:01:48.450
+Another account cannot decrypt? Use a customer managed key, and allow that account in its policy.
+
+23
+00:01:49.970 --> 00:01:52.440
+Where do you keep a password? Never in the code.
+
+24
+00:01:52.890 --> 00:01:57.370
+If the question says automatic rotation, the answer is Secrets Manager.
+
+25
+00:01:57.820 --> 00:02:02.110
+It can also copy a secret to other regions. You pay for each secret.
+
+26
+00:02:02.560 --> 00:02:07.090
+If it says lowest cost, with no rotation, the answer is Parameter Store.
+
+27
+00:02:07.540 --> 00:02:11.390
+Use a secure string for secrets, and paths for each environment.
+
+28
+00:02:11.840 --> 00:02:15.920
+In both cases, read the secret once, and cache it for a few minutes.
+
+29
+00:02:17.430 --> 00:02:21.120
+Certificate Manager gives public certificates, and renews them.
+
+30
+00:02:21.570 --> 00:02:24.740
+For CloudFront, the certificate must be in us-east-1.
+
+31
+00:02:25.190 --> 00:02:29.880
+To refuse HTTP on a bucket, deny requests that are not secure.
+
+32
+00:02:30.330 --> 00:02:33.190
+To find personal data in S3, use Macie.
+
+33
+00:02:33.640 --> 00:02:36.990
+To hide it in a model's answers, use Bedrock Guardrails.
+
+34
+00:02:37.440 --> 00:02:40.840
+And to hide it in logs, use a data protection policy.
+
+35
+00:02:42.370 --> 00:02:48.080
+So, to recap: a user pool gives tokens, an identity pool gives AWS keys.
+
+36
+00:02:48.530 --> 00:02:50.800
+For a big file, generate a data key.
+
+37
+00:02:51.250 --> 00:02:54.830
+If an encrypted object is denied, look at the rights on the key.
+
+38
+00:02:55.280 --> 00:02:57.410
+Rotation means Secrets Manager.
+
+39
+00:02:57.860 --> 00:02:59.850
+Lowest cost means Parameter Store.
+
+40
+00:03:00.300 --> 00:03:03.550
+And CloudFront wants its certificate in us-east-1.
+
+41
+00:03:04.000 --> 00:03:08.530
+Now test yourself with the ten questions of the quiz, on learntime.net.

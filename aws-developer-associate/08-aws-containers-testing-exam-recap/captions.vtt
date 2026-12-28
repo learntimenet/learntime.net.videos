@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:07.020
+This is a recap of containers, templates and tests, for the Developer Associate exam.
+
+2
+00:00:07.470 --> 00:00:09.420
+It is the first half of domain three.
+
+3
+00:00:09.870 --> 00:00:12.750
+Containers count more in this version of the exam.
+
+4
+00:00:14.270 --> 00:00:17.660
+You push your image to ECR, and ECS runs it.
+
+5
+00:00:18.110 --> 00:00:21.500
+Somebody replaced a tag? Turn on tag immutability.
+
+6
+00:00:21.950 --> 00:00:25.350
+Old images cost too much? Add a lifecycle policy.
+
+7
+00:00:25.800 --> 00:00:28.610
+If you do not want to manage servers, choose Fargate.
+
+8
+00:00:29.060 --> 00:00:32.770
+If you need a special machine, with a GPU, choose EC2.
+
+9
+00:00:34.270 --> 00:00:38.010
+The container runs, but cannot read a table? Look at the task role.
+
+10
+00:00:38.460 --> 00:00:43.120
+The task cannot pull its image? Look at the execution role, then at the network.
+
+11
+00:00:43.570 --> 00:00:47.770
+You see an exec format error? The image was built for another processor.
+
+12
+00:00:48.220 --> 00:00:52.870
+On EKS, users reach pods that are still loading? Add a readiness probe.
+
+13
+00:00:53.320 --> 00:00:57.200
+A liveness probe is different: it restarts a container that is stuck.
+
+14
+00:00:58.700 --> 00:01:02.010
+See what will change, before you update? Create a change set.
+
+15
+00:01:02.460 --> 00:01:07.400
+Keep the database when the stack is deleted? Set the deletion policy to retain.
+
+16
+00:01:07.850 --> 00:01:11.210
+Use a value from another stack? Export it, and import it.
+
+17
+00:01:11.660 --> 00:01:17.180
+The first creation failed, and the stack is in rollback complete? Delete it, and create it again.
+
+18
+00:01:17.630 --> 00:01:20.920
+Write the infrastructure in Python? That is the CDK.
+
+19
+00:01:22.430 --> 00:01:25.070
+SAM is a short way to write serverless templates.
+
+20
+00:01:25.520 --> 00:01:31.320
+A SAM template needs the Transform line, or CloudFormation does not know its resources.
+
+21
+00:01:31.770 --> 00:01:36.190
+To make a sample event, like a file sent to S3, use generate event.
+
+22
+00:01:36.640 --> 00:01:39.140
+To run one function, use local invoke.
+
+23
+00:01:39.590 --> 00:01:42.740
+To try the whole API, use local start API.
+
+24
+00:01:43.190 --> 00:01:47.420
+One warning: your laptop has your own rights, and not those of the function.
+
+25
+00:01:48.930 --> 00:01:52.940
+Test the logic with unit tests, and fake the calls to AWS.
+
+26
+00:01:53.390 --> 00:01:56.860
+Then test in AWS, with a separate stack or stage.
+
+27
+00:01:57.310 --> 00:02:01.850
+The front end waits for an API that is not ready? Use a mock integration.
+
+28
+00:02:02.300 --> 00:02:05.860
+Build once, and send the same package from test to production.
+
+29
+00:02:06.310 --> 00:02:10.740
+To turn on a feature with no deployment, use a feature flag in AppConfig.
+
+30
+00:02:11.190 --> 00:02:16.190
+AppConfig checks the value, spreads it slowly, and goes back if an alarm rings.
+
+31
+00:02:17.700 --> 00:02:22.920
+So, to recap: the task role is for your code, the execution role for ECS.
+
+32
+00:02:23.370 --> 00:02:25.070
+Without servers means Fargate.
+
+33
+00:02:25.520 --> 00:02:27.750
+A readiness probe says when to send traffic.
+
+34
+00:02:28.200 --> 00:02:31.730
+A change set shows the changes, and retain keeps the data.
+
+35
+00:02:32.180 --> 00:02:34.160
+SAM runs your function on your machine.
+
+36
+00:02:34.610 --> 00:02:37.710
+And AppConfig changes a setting with no deployment.
+
+37
+00:02:38.160 --> 00:02:42.690
+Now test yourself with the ten questions of the quiz, on learntime.net.
