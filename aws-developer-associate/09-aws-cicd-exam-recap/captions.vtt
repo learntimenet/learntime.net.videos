@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:07.200
+This is a recap of CI/CD and deployments, for the Developer Associate exam.
+
+2
+00:00:07.650 --> 00:00:11.650
+Learn which service does what, and how to release without breaking everything.
+
+3
+00:00:12.100 --> 00:00:13.410
+Here is what to remember.
+
+4
+00:00:14.930 --> 00:00:17.120
+CodePipeline runs the steps, in order.
+
+5
+00:00:17.570 --> 00:00:22.080
+CodeBuild compiles, tests, and makes the package. Its file is buildspec.
+
+6
+00:00:22.530 --> 00:00:27.820
+CodeDeploy puts it on EC2, ECS or Lambda. Its file is appspec.
+
+7
+00:00:28.270 --> 00:00:32.620
+And CodeArtifact keeps your private packages, for npm or Maven.
+
+8
+00:00:34.130 --> 00:00:37.210
+The build cannot run Docker? Turn on privileged mode.
+
+9
+00:00:37.660 --> 00:00:42.170
+The build needs a token? Read it from Secrets Manager, in the env section.
+
+10
+00:00:42.620 --> 00:00:47.000
+Another account cannot decrypt the package? Use a customer managed key.
+
+11
+00:00:48.530 --> 00:00:51.830
+All at once is quick and cheap, but users may see a stop.
+
+12
+00:00:52.280 --> 00:00:54.540
+Rolling changes a few servers at a time.
+
+13
+00:00:54.990 --> 00:00:58.590
+Blue green has two full environments, so you can go back at once.
+
+14
+00:00:59.040 --> 00:01:02.050
+A canary sends a small share first, then all the rest.
+
+15
+00:01:02.500 --> 00:01:05.210
+Linear adds the same share, at regular times.
+
+16
+00:01:06.730 --> 00:01:11.580
+With Lambda, a version never changes, and an alias is a name that points to it.
+
+17
+00:01:12.030 --> 00:01:15.000
+An alias can share the traffic between two versions.
+
+18
+00:01:15.450 --> 00:01:18.270
+But never with LATEST: publish a version first.
+
+19
+00:01:18.720 --> 00:01:24.320
+Canary, ten percent, ten minutes, means ten percent first, then everything after ten minutes.
+
+20
+00:01:24.770 --> 00:01:29.710
+To test the new version before users reach it, use the hook called before allow traffic.
+
+21
+00:01:30.160 --> 00:01:34.540
+To go back by itself, add a CloudWatch alarm, with automatic rollback.
+
+22
+00:01:36.070 --> 00:01:39.630
+During a canary, the old and the new code run at the same time.
+
+23
+00:01:40.080 --> 00:01:42.280
+So never rename a column in one step.
+
+24
+00:01:42.730 --> 00:01:46.480
+Add the new column, support both, then remove the old one later.
+
+25
+00:01:46.930 --> 00:01:50.860
+An AI tool can write your pipeline, or explain a failed build.
+
+26
+00:01:51.310 --> 00:01:55.320
+But its code goes through the same tests, scans and review as yours.
+
+27
+00:01:56.830 --> 00:02:01.190
+So, to recap: buildspec is for CodeBuild, appspec for CodeDeploy.
+
+28
+00:02:01.640 --> 00:02:04.850
+A canary starts small, and linear goes in equal steps.
+
+29
+00:02:05.300 --> 00:02:07.360
+To go back at once, choose blue green.
+
+30
+00:02:07.810 --> 00:02:10.750
+With Lambda, publish a version, then move the alias.
+
+31
+00:02:11.200 --> 00:02:13.280
+Automatic rollback needs an alarm.
+
+32
+00:02:13.730 --> 00:02:16.600
+And with a database, add first, and remove later.
+
+33
+00:02:17.050 --> 00:02:21.580
+Now test yourself with the ten questions of the quiz, on learntime.net.
