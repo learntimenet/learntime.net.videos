@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:06.560
+This is a recap of AWS Foundations, for the Developer Associate exam.
+
+2
+00:00:07.010 --> 00:00:12.560
+Four ideas come back in every domain: roles, policies, credentials, and retries.
+
+3
+00:00:13.010 --> 00:00:17.410
+For each one, here is what to remember, and the words that give the answer away.
+
+4
+00:00:18.930 --> 00:00:22.140
+Your code needs an identity to call AWS.
+
+5
+00:00:22.590 --> 00:00:25.320
+An access key works until somebody deletes it.
+
+6
+00:00:25.770 --> 00:00:27.880
+So when it leaks, it stays dangerous.
+
+7
+00:00:28.330 --> 00:00:30.580
+A role holds no permanent keys at all.
+
+8
+00:00:31.030 --> 00:00:35.380
+Your code assumes it, and gets temporary keys that the SDK renews.
+
+9
+00:00:35.830 --> 00:00:40.140
+On the exam, most secure, or without storing credentials, means a role.
+
+10
+00:00:41.670 --> 00:00:45.180
+On EC2, you attach the role with an instance profile.
+
+11
+00:00:45.630 --> 00:00:48.400
+On Lambda, it is the function's execution role.
+
+12
+00:00:48.850 --> 00:00:51.690
+On ECS, your code uses the task role.
+
+13
+00:00:52.140 --> 00:00:57.390
+Careful: ECS also has an execution role, but that one only starts the task.
+
+14
+00:00:57.840 --> 00:01:01.990
+If the container runs, but cannot write to S3, fix the task role.
+
+15
+00:01:03.500 --> 00:01:07.050
+For every request, AWS reads all the policies.
+
+16
+00:01:07.500 --> 00:01:11.730
+If one of them denies the action, it is over: a deny always wins.
+
+17
+00:01:12.180 --> 00:01:14.070
+If not, one of them must allow it.
+
+18
+00:01:14.520 --> 00:01:17.270
+And if nobody says anything, the answer is no.
+
+19
+00:01:17.720 --> 00:01:20.270
+A policy can sit on the caller, like a role.
+
+20
+00:01:20.720 --> 00:01:25.310
+Or on the resource, like a bucket or a function, and then it names who may use it.
+
+21
+00:01:26.830 --> 00:01:30.290
+A role has two policies, and the exam likes to mix them up.
+
+22
+00:01:30.740 --> 00:01:32.760
+The trust policy says who can assume it.
+
+23
+00:01:33.210 --> 00:01:35.610
+The permissions policy says what it can do.
+
+24
+00:01:36.060 --> 00:01:39.510
+Keep it small: only the actions and the resources you need.
+
+25
+00:01:39.960 --> 00:01:44.430
+And if you cannot give a role to a service, you are missing the PassRole permission.
+
+26
+00:01:45.930 --> 00:01:49.180
+Your app is in account A, and the bucket is in account B.
+
+27
+00:01:49.630 --> 00:01:52.900
+The app asks STS for a role that lives in account B.
+
+28
+00:01:53.350 --> 00:01:55.730
+STS checks that the role trusts your app.
+
+29
+00:01:56.180 --> 00:02:00.160
+Then it sends back temporary keys, valid for one hour by default.
+
+30
+00:02:00.610 --> 00:02:02.860
+With these keys, the app reads the bucket.
+
+31
+00:02:04.370 --> 00:02:07.390
+What if an outside company needs access to your account?
+
+32
+00:02:07.840 --> 00:02:10.480
+Give it a role, and ask for an external ID.
+
+33
+00:02:10.930 --> 00:02:14.440
+What if GitHub Actions deploys your code, with no stored key?
+
+34
+00:02:14.890 --> 00:02:17.430
+Use an OIDC provider, and a role.
+
+35
+00:02:17.880 --> 00:02:21.060
+And if a policy asks for MFA, on the command line?
+
+36
+00:02:21.510 --> 00:02:25.330
+Ask STS for a session token, with the code of your device.
+
+37
+00:02:26.830 --> 00:02:31.810
+The SDK looks for credentials in a list of places, and stops at the first one.
+
+38
+00:02:32.260 --> 00:02:33.640
+First, the code itself.
+
+39
+00:02:34.090 --> 00:02:35.850
+Then the environment variables.
+
+40
+00:02:36.300 --> 00:02:37.710
+Then the files on your machine.
+
+41
+00:02:38.160 --> 00:02:39.630
+And only at the end, the role.
+
+42
+00:02:40.080 --> 00:02:45.050
+So if an old AWS_ACCESS_KEY_ID is still set on your server, it wins.
+
+43
+00:02:45.500 --> 00:02:50.320
+Your app uses the old key, and gets AccessDenied, although the role is right.
+
+44
+00:02:51.830 --> 00:02:54.590
+How do you find it? Ask AWS who you are.
+
+45
+00:02:55.040 --> 00:02:58.920
+The command is aws sts get-caller-identity
+
+46
+00:02:59.370 --> 00:03:02.550
+Here, it is an old user, and not the role you expected.
+
+47
+00:03:03.000 --> 00:03:05.560
+Remove the variables, and the role works again.
+
+48
+00:03:07.070 --> 00:03:10.090
+Some errors are worth a second try, and some are not.
+
+49
+00:03:10.540 --> 00:03:13.250
+Throttling means you were too fast, so try again.
+
+50
+00:03:13.700 --> 00:03:19.900
+A 500 or a 503 is a problem on the side of AWS: try again too.
+
+51
+00:03:20.350 --> 00:03:22.400
+But a request that is wrong stays wrong.
+
+52
+00:03:22.850 --> 00:03:26.070
+And access denied needs a new policy, not a new try.
+
+53
+00:03:26.520 --> 00:03:27.710
+So how do you retry?
+
+54
+00:03:28.160 --> 00:03:31.880
+Wait longer after each failure: that is exponential backoff.
+
+55
+00:03:32.330 --> 00:03:37.120
+And add a random part, called jitter, so that your clients do not all come back together.
+
+56
+00:03:38.630 --> 00:03:43.050
+One more trap: a script always finds one thousand objects in S3.
+
+57
+00:03:43.500 --> 00:03:45.740
+That is one page, not the whole bucket.
+
+58
+00:03:46.190 --> 00:03:49.200
+DynamoDB does the same, after one megabyte.
+
+59
+00:03:49.650 --> 00:03:53.170
+Follow the token to the next page, or let a paginator do it.
+
+60
+00:03:54.700 --> 00:03:59.150
+So, to recap: on AWS, use a role, and never long-lived keys.
+
+61
+00:03:59.600 --> 00:04:02.400
+A deny always wins, and silence means no.
+
+62
+00:04:02.850 --> 00:04:06.430
+The trust policy says who, and the permissions policy says what.
+
+63
+00:04:06.880 --> 00:04:11.180
+For another account, assume a role, and for a vendor, add an external ID.
+
+64
+00:04:11.630 --> 00:04:14.470
+Wrong identity? Look for environment variables.
+
+65
+00:04:14.920 --> 00:04:17.480
+Throttled? Exponential backoff, with jitter.
+
+66
+00:04:17.930 --> 00:04:20.460
+And if a list is cut short, follow the token.
+
+67
+00:04:20.910 --> 00:04:25.440
+Now test yourself with the ten questions of the quiz, on learntime.net.

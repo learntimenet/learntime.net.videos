@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:05.660
+This is a recap of data stores, for the Developer Associate exam.
+
+2
+00:00:06.110 --> 00:00:09.450
+DynamoDB is the most tested one, so we start there.
+
+3
+00:00:09.900 --> 00:00:12.510
+Then S3, and the right cache for each case.
+
+4
+00:00:14.030 --> 00:00:18.230
+In DynamoDB, the partition key decides where an item lives.
+
+5
+00:00:18.680 --> 00:00:21.120
+The sort key orders the items that share it.
+
+6
+00:00:21.570 --> 00:00:25.790
+Choose a partition key with many different values, like a customer ID.
+
+7
+00:00:26.240 --> 00:00:29.940
+A status, or today's date, sends all the traffic to one place.
+
+8
+00:00:30.390 --> 00:00:34.380
+The sign: you are throttled, although the table has capacity to spare.
+
+9
+00:00:35.900 --> 00:00:37.860
+If you know the key, use GetItem.
+
+10
+00:00:38.310 --> 00:00:41.420
+For a list, use a query, which reads one partition.
+
+11
+00:00:41.870 --> 00:00:45.650
+A scan reads the whole table, and a filter does not make it cheaper.
+
+12
+00:00:46.100 --> 00:00:49.960
+To search by another attribute, add a global secondary index.
+
+13
+00:00:50.410 --> 00:00:54.680
+A local index must be created with the table, and it allows strong reads.
+
+14
+00:00:55.130 --> 00:00:58.470
+A global index never gives strongly consistent reads.
+
+15
+00:00:59.970 --> 00:01:04.310
+One read unit is one strong read per second, of up to four kilobytes.
+
+16
+00:01:04.760 --> 00:01:06.950
+Eventually consistent reads cost half.
+
+17
+00:01:07.400 --> 00:01:09.370
+One write unit is one kilobyte.
+
+18
+00:01:09.820 --> 00:01:14.070
+Two users overwrite each other? Use a conditional write, with a version.
+
+19
+00:01:14.520 --> 00:01:17.700
+Several items, all or nothing? Use a transaction.
+
+20
+00:01:18.150 --> 00:01:20.890
+Sessions that must disappear? Use TTL.
+
+21
+00:01:21.340 --> 00:01:24.990
+React to each change? Turn on Streams, with a Lambda function.
+
+22
+00:01:26.500 --> 00:01:29.580
+With S3, users can upload straight to the bucket.
+
+23
+00:01:30.030 --> 00:01:35.420
+Give them a presigned URL: a link for one action, on one object, for a short time.
+
+24
+00:01:35.870 --> 00:01:40.680
+For big files, use a multipart upload: only a failed part is sent again.
+
+25
+00:01:41.130 --> 00:01:44.430
+If the browser is blocked, add CORS rules to the bucket.
+
+26
+00:01:44.880 --> 00:01:48.830
+You do not know how often the files are read? Choose Intelligent Tiering.
+
+27
+00:01:49.280 --> 00:01:52.800
+Old files? A lifecycle rule moves them, then deletes them.
+
+28
+00:01:53.250 --> 00:01:56.370
+Afraid of a deletion by mistake? Turn on versioning.
+
+29
+00:01:57.900 --> 00:02:01.570
+Microseconds, in front of DynamoDB? That is DAX.
+
+30
+00:02:02.020 --> 00:02:05.030
+A leaderboard, or sessions? That is ElastiCache.
+
+31
+00:02:05.480 --> 00:02:08.240
+Files, close to the user? That is CloudFront.
+
+32
+00:02:08.690 --> 00:02:12.480
+For relational databases, a read replica helps with speed.
+
+33
+00:02:12.930 --> 00:02:17.090
+Multi AZ is not for speed: it keeps the database available.
+
+34
+00:02:17.540 --> 00:02:21.170
+And too many connections from Lambda? That is RDS Proxy.
+
+35
+00:02:22.670 --> 00:02:24.270
+There are two ways to fill a cache.
+
+36
+00:02:24.720 --> 00:02:28.150
+With lazy loading, you store the data when somebody asks for it.
+
+37
+00:02:28.600 --> 00:02:30.620
+It can be old, so add a TTL.
+
+38
+00:02:31.070 --> 00:02:33.690
+With write-through, you update the cache on each write.
+
+39
+00:02:34.140 --> 00:02:37.620
+It is always fresh, but it stores data that nobody reads.
+
+40
+00:02:39.130 --> 00:02:42.490
+So, to recap: choose a partition key with many values.
+
+41
+00:02:42.940 --> 00:02:46.950
+Prefer a query to a scan, and add a global index when you need one.
+
+42
+00:02:47.400 --> 00:02:49.480
+When two users write, add a condition.
+
+43
+00:02:49.930 --> 00:02:54.400
+For uploads, think of presigned URLs, and multipart for big files.
+
+44
+00:02:54.850 --> 00:02:56.830
+DAX is for DynamoDB only.
+
+45
+00:02:57.280 --> 00:03:01.160
+And a replica gives speed, while multi AZ gives availability.
+
+46
+00:03:01.610 --> 00:03:06.140
+Now test yourself with the ten questions of the quiz, on learntime.net.

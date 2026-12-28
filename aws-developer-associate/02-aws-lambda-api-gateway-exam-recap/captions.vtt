@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:06.610
+This is a recap of Lambda and API Gateway, for the Developer Associate exam.
+
+2
+00:00:07.060 --> 00:00:11.510
+Domain one is the biggest part of the exam, and Lambda is at its center.
+
+3
+00:00:11.960 --> 00:00:15.530
+Here is what to remember, and the words that give the answer away.
+
+4
+00:00:17.070 --> 00:00:21.960
+Lambda creates a small environment for your code, and reuses it for the next calls.
+
+5
+00:00:22.410 --> 00:00:25.190
+The first call is slower: that is the cold start.
+
+6
+00:00:25.640 --> 00:00:28.940
+So create your clients and connections outside the handler.
+
+7
+00:00:29.390 --> 00:00:30.920
+They are ready for the next call.
+
+8
+00:00:31.370 --> 00:00:34.630
+Inside the handler, keep only the work for this request.
+
+9
+00:00:35.080 --> 00:00:38.150
+One environment handles one request at a time.
+
+10
+00:00:39.670 --> 00:00:43.880
+A function runs for 15 minutes at most, and 3 seconds by default.
+
+11
+00:00:44.330 --> 00:00:47.310
+You choose the memory, and the CPU grows with it.
+
+12
+00:00:47.760 --> 00:00:51.860
+Does the job take forty minutes? Then it is not one Lambda function.
+
+13
+00:00:52.310 --> 00:00:55.330
+The same library in ten functions? Use a layer.
+
+14
+00:00:55.780 --> 00:00:59.080
+A two gigabyte dependency? Use a container image.
+
+15
+00:01:00.600 --> 00:01:04.560
+When a function fails, who tries again? It depends on how it was called.
+
+16
+00:01:05.010 --> 00:01:09.790
+With a synchronous call, like API Gateway, the caller gets the error and decides.
+
+17
+00:01:10.240 --> 00:01:15.260
+With an asynchronous call, like S3 or SNS, Lambda tries two more times.
+
+18
+00:01:15.710 --> 00:01:20.700
+After that, the event is lost, unless you set a destination or a dead letter queue.
+
+19
+00:01:21.150 --> 00:01:27.140
+With SQS or a stream, Lambda reads the source, and tries again until it works or expires.
+
+20
+00:01:28.670 --> 00:01:32.440
+In a batch from SQS, one failure sends the whole batch back.
+
+21
+00:01:32.890 --> 00:01:36.830
+Report only the failed messages, with a partial batch response.
+
+22
+00:01:37.280 --> 00:01:40.460
+In a stream, a bad record blocks everything behind it.
+
+23
+00:01:40.910 --> 00:01:45.240
+Split the batch, limit the retries, and send failures to a destination.
+
+24
+00:01:46.770 --> 00:01:51.300
+By default, a function reaches the internet, but not your private database.
+
+25
+00:01:51.750 --> 00:01:55.280
+To reach the database, attach the function to your VPC.
+
+26
+00:01:55.730 --> 00:01:58.160
+But then, it loses access to the internet.
+
+27
+00:01:58.610 --> 00:02:01.140
+For an outside API, add a NAT gateway.
+
+28
+00:02:01.590 --> 00:02:06.710
+For AWS services, a VPC endpoint is private, and often cheaper.
+
+29
+00:02:08.230 --> 00:02:10.330
+API Gateway has two main types.
+
+30
+00:02:10.780 --> 00:02:16.180
+The HTTP API is cheaper, and checks JWT tokens by itself.
+
+31
+00:02:16.630 --> 00:02:18.880
+Choose it for a simple proxy to Lambda.
+
+32
+00:02:19.330 --> 00:02:25.750
+If the question speaks of caching, usage plans, or request validation, it means the REST API.
+
+33
+00:02:27.270 --> 00:02:34.670
+To protect the API, use IAM for AWS callers, and Cognito or a JWT for your users.
+
+34
+00:02:35.120 --> 00:02:38.260
+For your own kind of token, write a Lambda authorizer.
+
+35
+00:02:38.710 --> 00:02:41.690
+And remember, an API key is not authentication.
+
+36
+00:02:42.140 --> 00:02:45.960
+Now the errors. 429 means too many requests.
+
+37
+00:02:46.410 --> 00:02:50.900
+502 means that the function crashed, or returned a bad format.
+
+38
+00:02:51.350 --> 00:02:56.470
+And 504 means that it was too slow: answer at once, and do the work later.
+
+39
+00:02:57.970 --> 00:03:00.890
+So, to recap: create clients outside the handler.
+
+40
+00:03:01.340 --> 00:03:04.060
+When a call fails, first ask how it was invoked.
+
+41
+00:03:04.510 --> 00:03:07.610
+With SQS, report only the failed messages.
+
+42
+00:03:08.060 --> 00:03:11.330
+In a VPC, you need a NAT gateway or an endpoint.
+
+43
+00:03:11.780 --> 00:03:14.680
+Caching and usage plans mean a REST API.
+
+44
+00:03:15.130 --> 00:03:20.460
+And learn the three errors: 502, 504, and 429.
+
+45
+00:03:20.910 --> 00:03:25.440
+Now test yourself with the ten questions of the quiz, on learntime.net.
