@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:01.600 --> 00:00:07.200
+This is a recap of networking, compute and analytics, for the Developer Associate exam.
+
+2
+00:00:07.650 --> 00:00:09.760
+You do not design networks in this exam.
+
+3
+00:00:10.210 --> 00:00:14.130
+But you must know which piece blocks a request, and which service fits a need.
+
+4
+00:00:15.630 --> 00:00:19.420
+An app in a private subnet cannot reach the internet by itself.
+
+5
+00:00:19.870 --> 00:00:22.410
+For an outside API, use a NAT gateway.
+
+6
+00:00:22.860 --> 00:00:26.710
+For S3 and DynamoDB, a gateway endpoint is free.
+
+7
+00:00:27.160 --> 00:00:32.260
+For the other AWS services, use an interface endpoint, which is PrivateLink.
+
+8
+00:00:32.710 --> 00:00:37.420
+Now, look at the error. If the call hangs until it times out, it is the network.
+
+9
+00:00:37.870 --> 00:00:42.920
+If you get AccessDenied at once, the network is fine, and the problem is IAM.
+
+10
+00:00:44.430 --> 00:00:50.220
+An Application Load Balancer understands HTTP, and routes by path or by host.
+
+11
+00:00:50.670 --> 00:00:55.570
+A Network Load Balancer is for other protocols, or for a fixed IP address.
+
+12
+00:00:56.020 --> 00:01:00.440
+502 means that the app closed the connection, or answered badly.
+
+13
+00:01:00.890 --> 00:01:03.840
+503 means that there is no target.
+
+14
+00:01:04.290 --> 00:01:07.230
+504 means that the app was too slow.
+
+15
+00:01:08.730 --> 00:01:11.570
+Route 53 turns a name into an address.
+
+16
+00:01:12.020 --> 00:01:15.650
+To point your main domain to CloudFront, use an alias record.
+
+17
+00:01:16.100 --> 00:01:20.090
+To send five percent of users to a new version, use weighted records.
+
+18
+00:01:20.540 --> 00:01:23.340
+For a backup site, use failover, with a health check.
+
+19
+00:01:23.790 --> 00:01:27.200
+Too many requests from a few addresses? Add a WAF rate rule.
+
+20
+00:01:27.650 --> 00:01:30.950
+And a certificate for CloudFront must be in us-east-1.
+
+21
+00:01:32.470 --> 00:01:35.820
+A front end, from a Git repository? That is Amplify.
+
+22
+00:01:36.270 --> 00:01:40.740
+A web app, with no setup, but access to the servers? Elastic Beanstalk.
+
+23
+00:01:41.190 --> 00:01:44.460
+On EC2, the rights come from an instance profile.
+
+24
+00:01:44.910 --> 00:01:49.710
+Beanstalk has several ways to deploy. All at once is quick, but the app stops.
+
+25
+00:01:50.160 --> 00:01:52.810
+Rolling keeps the app up, with less capacity.
+
+26
+00:01:53.260 --> 00:01:56.850
+With an additional batch, you keep full capacity, at a low cost.
+
+27
+00:01:57.300 --> 00:02:00.980
+Immutable uses new servers: it is the safest way back.
+
+28
+00:02:02.500 --> 00:02:05.590
+EBS is a disk, for one instance, in one zone.
+
+29
+00:02:06.040 --> 00:02:10.030
+EFS is a folder, shared by many instances and functions.
+
+30
+00:02:10.480 --> 00:02:13.310
+S3 is for everything else, through an API.
+
+31
+00:02:13.760 --> 00:02:16.570
+SQL on files in S3? That is Athena.
+
+32
+00:02:17.020 --> 00:02:20.680
+If Athena costs too much, partition the data, and use Parquet.
+
+33
+00:02:21.130 --> 00:02:23.480
+Words in a text? That is OpenSearch.
+
+34
+00:02:23.930 --> 00:02:27.020
+And dashboards for managers? That is Amazon Quick.
+
+35
+00:02:28.530 --> 00:02:33.100
+So, to recap: a timeout is the network, and AccessDenied is IAM.
+
+36
+00:02:33.550 --> 00:02:37.360
+For S3 and DynamoDB, the gateway endpoint is free.
+
+37
+00:02:37.810 --> 00:02:42.400
+Paths need an Application Load Balancer, and a fixed address a Network one.
+
+38
+00:02:42.850 --> 00:02:46.930
+On Beanstalk, an additional batch or immutable keeps full capacity.
+
+39
+00:02:47.380 --> 00:02:51.360
+EBS is for one, EFS for many, and S3 for any.
+
+40
+00:02:51.810 --> 00:02:54.960
+And Athena is for SQL, OpenSearch for words.
+
+41
+00:02:55.410 --> 00:02:59.940
+Now test yourself with the ten questions of the quiz, on learntime.net.
